@@ -1,0 +1,141 @@
+[
+  {
+    "claim_id": "CLAIM-001-APPROVED",
+    "employee_id": "EMP-101",
+    "employee_tier": "Standard",
+    "submission_date": "2026-06-20",
+    "purpose": "Client Onboarding Trip",
+    "expenses": [
+      {
+        "date": "2026-06-15",
+        "category": "lodging",
+        "amount": 180.0,
+        "description": "Hilton Garden Inn - Night 1",
+        "has_receipt": true
+      },
+      {
+        "date": "2026-06-15",
+        "category": "meals",
+        "amount": 42.5,
+        "description": "Team lunch and dinner",
+        "has_receipt": true
+      },
+      {
+        "date": "2026-06-15",
+        "category": "transport",
+        "amount": 35.0,
+        "description": "Uber from hotel to client office",
+        "has_receipt": true
+      }
+    ]
+  },
+  {
+    "claim_id": "CLAIM-002-PARTIAL",
+    "employee_id": "EMP-102",
+    "employee_tier": "Standard",
+    "submission_date": "2026-06-20",
+    "purpose": "Tech Conference 2026",
+    "expenses": [
+      {
+        "date": "2026-06-16",
+        "category": "lodging",
+        "amount": 190.0,
+        "description": "Hyatt Regency",
+        "has_receipt": true
+      },
+      {
+        "date": "2026-06-16",
+        "category": "meals",
+        "amount": 75.0,
+        "description": "Dinner at steakhouse",
+        "has_receipt": true
+      },
+      {
+        "date": "2026-06-16",
+        "category": "meals",
+        "amount": 15.0,
+        "description": "Minibar drinks (alcohol)",
+        "has_receipt": true
+      }
+    ]
+  },
+  {
+    "claim_id": "CLAIM-003-MANUAL-BUFFER-LODGING",
+    "employee_id": "EMP-103",
+    "employee_tier": "Standard",
+    "submission_date": "2026-06-22",
+    "purpose": "Partner Negotiations",
+    "expenses": [
+      {
+        "date": "2026-06-18",
+        "category": "lodging",
+        "amount": 215.0,
+        "description": "Sheraton Downtown Night 1 (Surge pricing)",
+        "has_receipt": true
+      },
+      {
+        "date": "2026-06-18",
+        "category": "transport",
+        "amount": 30.0,
+        "description": "Rideshare Standard Uber",
+        "has_receipt": true
+      }
+    ]
+  },
+  {
+    "claim_id": "CLAIM-004-MANUAL-LATE-FILING",
+    "employee_id": "EMP-104",
+    "employee_tier": "Executive",
+    "submission_date": "2026-06-30",
+    "purpose": "Annual Executive Offsite",
+    "expenses": [
+      {
+        "date": "2026-06-10",
+        "category": "lodging",
+        "amount": 320.0,
+        "description": "Ritz Carlton Executive Suite",
+        "has_receipt": true
+      },
+      {
+        "date": "2026-06-10",
+        "category": "transport",
+        "amount": 30.0,
+        "description": "Uber Comfort to Airport",
+        "has_receipt": true
+      }
+    ]
+  },
+  {
+    "claim_id": "CLAIM-005-MANUAL-EXECUTIVE-MEAL",
+    "employee_id": "EMP-105",
+    "employee_tier": "Executive",
+    "submission_date": "2026-06-20",
+    "purpose": "Strategy Sync",
+    "expenses": [
+      {
+        "date": "2026-06-15",
+        "category": "meals",
+        "amount": 42.0,
+        "description": "Business Dinner at Bistro",
+        "has_receipt": true,
+        "senior_sign_off": false
+      }
+    ]
+  },
+  {
+    "claim_id": "CLAIM-006-MANUAL-MILEAGE-ZIP",
+    "employee_id": "EMP-106",
+    "employee_tier": "Standard",
+    "submission_date": "2026-06-20",
+    "purpose": "Onsite Audit",
+    "expenses": [
+      {
+        "date": "2026-06-15",
+        "category": "transport",
+        "amount": 26.0,
+        "description": "Personal vehicle mileage: 40 miles driven",
+        "has_receipt": false
+      }
+    ]
+  }
+]

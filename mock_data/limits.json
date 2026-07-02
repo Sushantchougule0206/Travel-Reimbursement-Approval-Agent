@@ -1,0 +1,14 @@
+{
+  "lodging_daily_max": 200.0,
+  "meal_daily_max": 50.0,
+  "transport_single_max": 75.0,
+  "no_receipt_max": 25.0,
+  "disallowed_items": [
+    "alcohol",
+    "minibar",
+    "spa",
+    "entertainment",
+    "souvenirs",
+    "upgrade"
+  ]
+}
