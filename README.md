@@ -131,7 +131,10 @@ The API responds with the structured recommendation schema matching Pydantic enf
     "Section 3: Ground Transportation"
   ],
   "confidence_score": 1.00,
-  "explanation": "All expense items conform to Acme Corp travel policies and daily allowance limits."
+  "explanation": "All expense items conform to Acme Corp travel policies and daily allowance limits.",
+  "input_tokens": 348,
+  "output_tokens": 124,
+  "latency": 1.482
 }
 ```
 

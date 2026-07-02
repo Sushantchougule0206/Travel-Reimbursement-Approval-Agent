@@ -2,7 +2,9 @@ import os
 import sys
 import json
 import asyncio
-from typing import Dict, Any, Tuple
+import time
+from typing import Dict, Any, Tuple, Optional
+
 
 # Ensure project path is resolved
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
@@ -130,10 +132,10 @@ async def tool_calling_node(state: AgentState) -> dict:
     }
 
 
-def call_live_llm(state: AgentState) -> dict:
+def call_live_llm(state: AgentState) -> Tuple[dict, Optional[int], Optional[int]]:
     """
     Attempts to call available LLM APIs (Gemini, Claude, Groq, OpenAI) with a structured prompt.
-    Returns the parsed recommendation dictionary, or raises Exception if none available.
+    Returns the parsed recommendation dictionary, input tokens, and output tokens.
     """
     prompt = f"""You are a Travel Reimbursement Audit Agent. 
 Review the employee travel claim details and verify them against the policy guidelines and calculated checks.
@@ -184,7 +186,11 @@ Strict decision rules:
         response = requests.post(api_url, headers=headers, json=payload, timeout=5)
         if response.status_code == 200:
             res_json = response.json()
-            return parse_llm_json_response(res_json["choices"][0]["message"]["content"])
+            usage = res_json.get("usage", {})
+            in_tok = usage.get("prompt_tokens")
+            out_tok = usage.get("completion_tokens")
+            rec_dict = parse_llm_json_response(res_json["choices"][0]["message"]["content"])
+            return rec_dict, in_tok, out_tok
         else:
             raise ValueError(f"Hugging Face API returned error status {response.status_code}: {response.text}")
 
@@ -197,7 +203,13 @@ Strict decision rules:
             model='gemini-2.5-flash',
             contents=prompt,
         )
-        return parse_llm_json_response(response.text)
+        in_tok = None
+        out_tok = None
+        if hasattr(response, 'usage_metadata') and response.usage_metadata:
+            in_tok = response.usage_metadata.prompt_token_count
+            out_tok = response.usage_metadata.candidates_token_count
+        rec_dict = parse_llm_json_response(response.text)
+        return rec_dict, in_tok, out_tok
 
     # 2. Anthropic (Claude)
     elif "ANTHROPIC_API_KEY" in os.environ:
@@ -209,7 +221,13 @@ Strict decision rules:
             max_tokens=1000,
             messages=[{"role": "user", "content": prompt}]
         )
-        return parse_llm_json_response(response.content[0].text)
+        in_tok = None
+        out_tok = None
+        if hasattr(response, 'usage') and response.usage:
+            in_tok = response.usage.input_tokens
+            out_tok = response.usage.output_tokens
+        rec_dict = parse_llm_json_response(response.content[0].text)
+        return rec_dict, in_tok, out_tok
 
     # 3. Groq (Llama)
     elif "GROQ_API_KEY" in os.environ:
@@ -221,7 +239,13 @@ Strict decision rules:
             messages=[{"role": "user", "content": prompt}],
             max_tokens=1000
         )
-        return parse_llm_json_response(response.choices[0].message.content)
+        in_tok = None
+        out_tok = None
+        if hasattr(response, 'usage') and response.usage:
+            in_tok = response.usage.prompt_tokens
+            out_tok = response.usage.completion_tokens
+        rec_dict = parse_llm_json_response(response.choices[0].message.content)
+        return rec_dict, in_tok, out_tok
 
     raise ValueError("No active/configured LLM API keys found in the environment.")
 
@@ -320,14 +344,23 @@ async def reasoning_agent_node(state: AgentState) -> dict:
     if state.get("validation_errors"):
         return {}
 
+    start_time = time.perf_counter()
+    input_tokens = None
+    output_tokens = None
+
     try:
         # Try Live LLM mode
-        rec_data = call_live_llm(state)
+        rec_data, input_tokens, output_tokens = call_live_llm(state)
     except Exception as e:
         import sys
         print(f"[{__file__}] Live LLM call failed with error: {str(e)}", file=sys.stderr)
         # Call deterministic rule-based fallback
         rec_data = execute_mock_reasoning_fallback(state)
+
+    latency = time.perf_counter() - start_time
+    rec_data["input_tokens"] = input_tokens
+    rec_data["output_tokens"] = output_tokens
+    rec_data["latency"] = round(latency, 3)
 
     # Validate output structure against Pydantic model
     validated_rec = ReimbursementRecommendation(**rec_data)
